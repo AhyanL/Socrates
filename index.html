@@ -3,256 +3,429 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="theme-color" content="#1e1f22" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>To-do · Assignment Hub</title>
+  <title>To-do - Classroom</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #1a73e8;
-      --primary-hover: #1557b0;
-      --classroom: #1e8e3e;
-      --ap: #1a73e8;
-      --jupiter: #007b83;
-      --danger: #d93025;
-      --text-main: #3c4043;
-      --text-sub: #5f6368;
-      --border: #dadce0;
-      --bg: #ffffff;
-      --hover-bg: #f8f9fa;
-      --pill-bg: #f1f3f4;
+      --bg-main: #18191c;
+      --bg-surface: #1e1f22;
+      --bg-hover: #2a2c31;
+      --bg-active-pill: #1e3a5f;
+      --border: #33363c;
+      --border-subtle: #2b2d31;
+      --text-main: #e8eaed;
+      --text-sub: #9aa0a6;
+      --accent-blue: #8ab4f8;
+      --accent-green: #81c995;
+      --accent-red: #f28b82;
+      --accent-teal: #4fd1c5;
+      --icon-bg-gc: #253652;
+      --icon-fg-gc: #8ab4f8;
+      --icon-bg-ap: #2e294e;
+      --icon-fg-ap: #b39ddb;
+      --icon-bg-jup: #19383c;
+      --icon-fg-jup: #4fd1c5;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      background: var(--bg-main);
       color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       -webkit-tap-highlight-color: transparent;
     }
 
     /* Top App Bar */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: #fff;
+    .topbar {
+      height: 64px;
+      background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
-    }
-
-    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 60px;
-      padding: 0 20px;
-      max-width: 960px;
-      margin: 0 auto;
+      padding: 0 16px;
+      flex-shrink: 0;
+      z-index: 30;
     }
 
-    .brand {
+    .topbar-left {
       display: flex;
       align-items: center;
       gap: 12px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .icon-btn:hover { background: var(--bg-hover); color: var(--text-main); }
+    .icon-btn.spinning svg { animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .gc-logo {
+      width: 28px;
+      height: 24px;
+      border-radius: 4px;
+      background: #1e8e3e;
+      border: 2px solid #fbbc04;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 20px;
-      font-weight: 500;
+      font-weight: 400;
       color: var(--text-main);
     }
 
-    .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      background: var(--classroom);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 16px;
+    .breadcrumb-sep {
+      color: var(--text-sub);
+      font-size: 18px;
     }
 
-    .header-right {
+    .breadcrumb-sub {
+      color: var(--text-main);
+      font-weight: 400;
+    }
+
+    .topbar-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .sync-time {
+    .sync-label {
       font-size: 12px;
       color: var(--text-sub);
     }
 
-    .refresh-btn {
-      background: none;
-      border: 1px solid var(--border);
+    .avatar {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      color: var(--text-sub);
-      transition: background 0.15s;
-    }
-
-    .refresh-btn:hover { background: var(--pill-bg); color: var(--text-main); }
-    .refresh-btn.spinning svg { animation: spin 0.7s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 0 12px;
-    }
-
-    .tab {
-      position: relative;
-      padding: 14px 20px;
+      background: #5e35b1;
+      color: #fff;
       font-size: 14px;
       font-weight: 500;
-      color: var(--text-sub);
+      display: grid;
+      place-items: center;
+      user-select: none;
+    }
+
+    /* App Layout */
+    .layout {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 12px 12px 24px 0;
+      overflow-y: auto;
+      flex-shrink: 0;
+      transition: transform 0.22s ease, width 0.22s ease;
+    }
+
+    .sidebar.desktop-collapsed {
+      width: 0;
+      padding: 0;
+      border-right: none;
+      overflow: hidden;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 10px 0 10px 16px;
+    }
+
+    .sidebar-section-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px 10px 22px;
       background: none;
       border: none;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 0 24px 24px 0;
+    }
+
+    .sidebar-section-btn:hover { background: var(--bg-hover); }
+
+    .sidebar-section-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 16px 9px 22px;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 0 24px 24px 0;
+      transition: background 0.12s;
+    }
+
+    .nav-item:hover { background: var(--bg-hover); }
+    .nav-item.active {
+      background: var(--bg-active-pill);
+      color: var(--accent-blue);
+    }
+
+    .class-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 500;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .nav-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-sub);
+      display: block;
+      margin-top: 1px;
+    }
+
+    /* Main Panel */
+    .main-panel {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Tabs Bar */
+    .tabs-bar {
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      background: var(--bg-main);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .tabs-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      position: relative;
+      padding: 15px 22px;
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       transition: color 0.15s, background 0.15s;
     }
 
-    .tab:hover { background: var(--hover-bg); color: var(--text-main); }
-    .tab.active { color: var(--primary); }
-    .tab.active::after {
+    .tab-btn:hover { background: var(--bg-hover); color: var(--text-main); }
+    .tab-btn.active { color: var(--accent-blue); }
+    .tab-btn.active::after {
       content: "";
       position: absolute;
       bottom: 0;
-      left: 8px;
-      right: 8px;
+      left: 0;
+      right: 0;
       height: 3px;
-      background: var(--primary);
+      background: var(--accent-blue);
       border-radius: 3px 3px 0 0;
     }
 
-    .tab-count {
-      font-size: 12px;
-      font-weight: 500;
-      padding: 1px 7px;
-      border-radius: 12px;
-      background: var(--pill-bg);
+    .tab-badge {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      background: var(--bg-hover);
       color: var(--text-sub);
     }
 
-    .tab.active .tab-count {
-      background: #e8f0fe;
-      color: var(--primary);
+    .tab-btn.active .tab-badge {
+      background: var(--bg-active-pill);
+      color: var(--accent-blue);
     }
 
-    .tab.missing-tab.active { color: var(--danger); }
-    .tab.missing-tab.active::after { background: var(--danger); }
-    .tab.missing-tab .tab-count.has-missing {
-      background: #fce8e6;
-      color: var(--danger);
+    .tab-badge.missing-alert {
+      background: rgba(242, 139, 130, 0.16);
+      color: var(--accent-red);
     }
 
-    /* Main Content */
-    main {
+    /* Content Area */
+    .content {
       max-width: 820px;
+      width: 100%;
       margin: 0 auto;
-      padding: 20px 16px 60px;
+      padding: 24px 24px 80px;
     }
 
-    /* Controls Bar */
-    .controls {
+    /* Platform Dropdown (Classroom Boxed Style) */
+    .filter-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
-    .class-select {
-      padding: 10px 14px;
+    .dropdown-wrap {
+      position: relative;
+      width: 300px;
+      max-width: 100%;
+    }
+
+    .platform-select {
+      width: 100%;
+      appearance: none;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 38px 12px 14px;
       font-size: 14px;
       font-family: inherit;
-      color: var(--text-main);
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      min-width: 220px;
       cursor: pointer;
       outline: none;
+      transition: border-color 0.15s;
     }
 
-    .class-select:focus { border-color: var(--primary); }
-
-    .source-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+    .platform-select:focus,
+    .platform-select:hover {
+      border-color: var(--accent-blue);
     }
 
-    .pill {
+    .dropdown-arrow {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--accent-blue);
+    }
+
+    .active-class-chip {
+      display: none;
+      align-items: center;
+      gap: 8px;
       padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 500;
       border-radius: 16px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text-sub);
-      cursor: pointer;
-      transition: all 0.15s;
+      background: var(--bg-active-pill);
+      color: var(--accent-blue);
+      font-size: 13px;
+      font-weight: 500;
     }
 
-    .pill:hover { background: var(--hover-bg); }
-    .pill.active {
-      background: #e8f0fe;
-      border-color: var(--primary);
-      color: var(--primary);
+    .active-class-chip.visible { display: inline-flex; }
+
+    .chip-clear {
+      background: none;
+      border: none;
+      color: var(--accent-blue);
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
     }
 
     /* Collapsible Sections */
     .section {
-      margin-bottom: 12px;
-      border-bottom: 1px solid #f1f3f4;
-      padding-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 10px;
+      padding: 14px 8px;
       border-radius: 8px;
       cursor: pointer;
       user-select: none;
       transition: background 0.15s;
     }
 
-    .section-header:hover { background: var(--hover-bg); }
+    .section-header:hover { background: var(--bg-hover); }
 
     .section-title {
-      font-size: 15px;
-      font-weight: 500;
+      font-size: 18px;
+      font-weight: 400;
       color: var(--text-main);
     }
 
-    .section-meta {
+    .section-right {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--primary);
+      gap: 14px;
     }
 
-    .section-meta.danger { color: var(--danger); }
+    .section-count {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent-blue);
+    }
+
+    .section-count.zero { color: var(--text-sub); }
+    .section-count.danger { color: var(--accent-red); }
 
     .chevron {
       width: 20px;
@@ -261,23 +434,21 @@
       transition: transform 0.2s;
     }
 
-    .section.collapsed .chevron { transform: rotate(-90deg); }
-    .section.collapsed .section-list { display: none; }
+    .section.collapsed .chevron { transform: rotate(180deg); }
+    .section.collapsed .section-items { display: none; }
 
-    /* Assignment Row */
-    .item {
+    /* Assignment Row (Matches Classroom To-do Row) */
+    .item-row {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      transition: background 0.15s, box-shadow 0.15s;
+      gap: 16px;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background 0.12s;
     }
 
-    .item:hover {
-      background: var(--hover-bg);
-      box-shadow: 0 1px 2px rgba(60, 64, 67, 0.12);
-    }
+    .item-row:last-child { border-bottom: none; }
+    .item-row:hover { background: var(--bg-hover); border-radius: 8px; }
 
     .item-icon {
       width: 38px;
@@ -286,19 +457,17 @@
       flex-shrink: 0;
       display: grid;
       place-items: center;
-      color: #fff;
     }
 
-    .item-icon.classroom { background: var(--classroom); }
-    .item-icon.ap { background: var(--ap); }
-    .item-icon.jupiter { background: var(--jupiter); }
+    .item-icon.gc { background: var(--icon-bg-gc); color: var(--icon-fg-gc); }
+    .item-icon.ap { background: var(--icon-bg-ap); color: var(--icon-fg-ap); }
+    .item-icon.jupiter { background: var(--icon-bg-jup); color: var(--icon-fg-jup); }
 
-    .item-body {
+    .item-link {
       flex: 1;
       min-width: 0;
       text-decoration: none;
       color: inherit;
-      display: block;
     }
 
     .item-title {
@@ -310,12 +479,12 @@
       word-break: break-word;
     }
 
-    .item.done-item .item-title {
+    .item-row.is-done .item-title {
       text-decoration: line-through;
       color: var(--text-sub);
     }
 
-    .item-sub {
+    .item-meta {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
@@ -324,80 +493,93 @@
       color: var(--text-sub);
     }
 
-    .source-tag {
-      font-size: 11px;
+    .src-pill {
+      font-size: 10px;
       font-weight: 500;
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 4px;
-      background: var(--pill-bg);
+      letter-spacing: 0.2px;
     }
 
-    .source-tag.classroom { background: #e6f4ea; color: #137333; }
-    .source-tag.ap { background: #e8f0fe; color: #1967d2; }
-    .source-tag.jupiter { background: #e4f7fb; color: #007b83; }
+    .src-pill.gc { background: var(--icon-bg-gc); color: var(--icon-fg-gc); }
+    .src-pill.ap { background: var(--icon-bg-ap); color: var(--icon-fg-ap); }
+    .src-pill.jupiter { background: var(--icon-bg-jup); color: var(--icon-fg-jup); }
 
     .item-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-shrink: 0;
     }
 
     .due-text {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 500;
-      color: var(--text-sub);
-      text-align: right;
+      color: var(--accent-green);
       white-space: nowrap;
     }
 
-    .due-text.overdue { color: var(--danger); }
-    .due-text.today { color: #e37400; }
+    .due-text.missing { color: var(--accent-red); }
+    .due-text.none { color: var(--text-sub); font-weight: 400; }
 
-    .check-btn {
-      width: 30px;
-      height: 30px;
+    .done-btn {
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      border: 1.5px solid #bdc1c6;
-      background: #fff;
-      cursor: pointer;
+      border: 1.5px solid #5f6368;
+      background: transparent;
+      color: transparent;
       display: grid;
       place-items: center;
-      color: transparent;
+      cursor: pointer;
       transition: all 0.15s;
     }
 
-    .check-btn:hover { border-color: var(--classroom); color: var(--classroom); }
-    .check-btn.checked {
-      background: var(--classroom);
-      border-color: var(--classroom);
+    .done-btn:hover { border-color: var(--accent-green); color: var(--accent-green); }
+    .done-btn.checked {
+      background: #1e8e3e;
+      border-color: #1e8e3e;
       color: #fff;
     }
 
-    .empty-state {
+    .empty-msg {
       text-align: center;
-      padding: 60px 20px;
+      padding: 56px 16px;
       color: var(--text-sub);
+      font-size: 14px;
     }
 
-    .empty-state h3 {
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--text-main);
-      margin-bottom: 6px;
+    /* Mobile Drawer Backdrop */
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 64px 0 0 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 20;
     }
 
-    .empty-state p { font-size: 13px; }
+    .backdrop.show { display: block; }
 
-    /* Mobile tweaks */
-    @media (max-width: 600px) {
-      .top-bar { padding: 0 14px; }
-      .brand { font-size: 18px; }
-      .tab { padding: 12px 14px; font-size: 13px; flex: 1; justify-content: center; }
-      .controls { flex-direction: column; align-items: stretch; }
-      .class-select { width: 100%; }
-      .item { padding: 12px 8px; gap: 10px; align-items: flex-start; }
-      .item-icon { width: 34px; height: 34px; margin-top: 2px; }
+    @media (max-width: 820px) {
+      .sidebar {
+        position: fixed;
+        top: 64px;
+        bottom: 0;
+        left: 0;
+        z-index: 25;
+        transform: translateX(-100%);
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+      }
+
+      .sidebar.mobile-open { transform: translateX(0); }
+      .sidebar.desktop-collapsed { width: 280px; padding: 12px 12px 24px 0; }
+
+      .tabs-bar { padding: 0 8px; }
+      .tab-btn { flex: 1; justify-content: center; padding: 14px 10px; }
+      .content { padding: 18px 14px 70px; }
+      .dropdown-wrap { width: 100%; }
+      .sync-label { display: none; }
+      .item-row { gap: 12px; padding: 12px 6px; align-items: flex-start; }
       .item-right { flex-direction: column-reverse; align-items: flex-end; gap: 6px; }
       .due-text { font-size: 11px; }
     }
@@ -405,62 +587,118 @@
 </head>
 <body>
 
-  <header>
-    <div class="top-bar">
-      <div class="brand">
-        <div class="brand-icon">A</div>
-        <span>To-do</span>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="menuBtn" title="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <div class="gc-logo">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="9" r="3"/><path d="M12 14c-3.3 0-6 1.7-6 3.5V19h12v-1.5c0-1.8-2.7-3.5-6-3.5z"/>
+        </svg>
       </div>
-      <div class="header-right">
-        <span class="sync-time" id="syncTime">Loading...</span>
-        <button class="refresh-btn" id="refreshBtn" title="Refresh from Firebase">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><polyline points="21 3 21 8 16 8"/>
-          </svg>
-        </button>
+      <div class="breadcrumb">
+        <span>Classroom</span>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-sub">To-do</span>
       </div>
     </div>
-    <nav class="tabs">
-      <button class="tab active" data-tab="assigned">
-        Assigned <span class="tab-count" id="count-assigned">0</span>
+
+    <div class="topbar-right">
+      <span class="sync-label" id="syncTime">Loading...</span>
+      <button class="icon-btn" id="refreshBtn" title="Refresh from Firebase">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><polyline points="21 3 21 8 16 8"/>
+        </svg>
       </button>
-      <button class="tab missing-tab" data-tab="missing">
-        Missing <span class="tab-count" id="count-missing">0</span>
-      </button>
-      <button class="tab" data-tab="done">
-        Done <span class="tab-count" id="count-done">0</span>
-      </button>
-    </nav>
+      <div class="avatar">A</div>
+    </div>
   </header>
 
-  <main>
-    <div class="controls">
-      <select class="class-select" id="classFilter">
-        <option value="all">All classes</option>
-      </select>
-      <div class="source-pills" id="sourcePills">
-        <button class="pill active" data-source="all">All</button>
-        <button class="pill" data-source="Google Classroom">Classroom</button>
-        <button class="pill" data-source="AP Classroom">AP Classroom</button>
-        <button class="pill" data-source="Jupiter">Jupiter</button>
-      </div>
-    </div>
+  <div class="layout">
+    <div class="backdrop" id="backdrop"></div>
 
-    <div id="listContainer">
-      <div class="empty-state">
-        <h3>Loading assignments...</h3>
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <button class="nav-item active" id="navTodo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8"/><path d="M8 14h5"/>
+        </svg>
+        <span class="nav-text">To-do (All classes)</span>
+      </button>
+
+      <div class="sidebar-divider"></div>
+
+      <button class="sidebar-section-btn" id="enrolledToggle">
+        <span class="sidebar-section-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+          <span>Enrolled</span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"/>
+        </svg>
+      </button>
+
+      <div id="classList"></div>
+    </aside>
+
+    <!-- Main Content -->
+    <section class="main-panel">
+      <div class="tabs-bar">
+        <div class="tabs-inner">
+          <button class="tab-btn active" data-tab="assigned">
+            Assigned <span class="tab-badge" id="badge-assigned">0</span>
+          </button>
+          <button class="tab-btn" data-tab="missing">
+            Missing <span class="tab-badge" id="badge-missing">0</span>
+          </button>
+          <button class="tab-btn" data-tab="done">
+            Done <span class="tab-badge" id="badge-done">0</span>
+          </button>
+        </div>
       </div>
-    </div>
-  </main>
+
+      <div class="content">
+        <div class="filter-row">
+          <div class="dropdown-wrap">
+            <select class="platform-select" id="platformFilter">
+              <option value="all">All platforms</option>
+              <option value="Google Classroom">Google Classroom</option>
+              <option value="AP Classroom">AP Classroom (College Board)</option>
+              <option value="Jupiter">Jupiter</option>
+            </select>
+            <svg class="dropdown-arrow" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 10l5 5 5-5z"/>
+            </svg>
+          </div>
+
+          <div class="active-class-chip" id="classChip">
+            <span id="classChipText"></span>
+            <button class="chip-clear" id="clearClassBtn" title="Show all classes">×</button>
+          </div>
+        </div>
+
+        <div id="sectionsContainer">
+          <div class="empty-msg">Loading assignments...</div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <script>
     const FIREBASE_URL = "https://assignment-integration-7edd8-default-rtdb.firebaseio.com";
+    const AVATAR_COLORS = ["#3b82f6", "#8b5cf6", "#10b981", "#06b6d4", "#f59e0b", "#ec4899", "#6366f1", "#14b8a6"];
 
     let allItems = [];
     let completedMap = {};
     let currentTab = "assigned";
+    let currentPlatform = "all";
     let currentClass = "all";
-    let currentSource = "all";
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, (m) => ({
@@ -469,72 +707,100 @@
     }
 
     function makeItemId(item) {
-      const raw = `${item.source}_${item.course}_${item.title}`.toLowerCase();
-      return raw.replace(/[^a-z0-9]+/g, "_").slice(0, 90);
+      return `${item.source}_${item.course}_${item.title}`
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "_")
+        .slice(0, 90);
     }
 
-    // Parse due dates from Google Classroom, Jupiter (MM/DD), and AP Classroom (MM/DD/YY HH:MMAM)
-    function parseDueDate(raw) {
-      if (!raw || /no due date/i.test(raw)) return null;
+    function getSourceKey(source) {
+      if (/ap/i.test(source)) return "ap";
+      if (/jupiter/i.test(source)) return "jupiter";
+      return "gc";
+    }
+
+    function getColorForName(name) {
+      let hash = 0;
+      for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+    }
+
+    function extractTime(str) {
+      const m = str.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+      if (!m) return { hour: 23, min: 59, sec: 59 };
+      let hour = parseInt(m[1], 10);
+      const min = parseInt(m[2], 10);
+      if (/pm/i.test(m[3]) && hour !== 12) hour += 12;
+      if (/am/i.test(m[3]) && hour === 12) hour = 0;
+      return { hour, min, sec: 0 };
+    }
+
+    function parseDueDate(raw, isMissing = false) {
+      if (!raw || /no due date/i.test(raw) || /^posted\b/i.test(raw.trim())) return null;
 
       const str = raw.replace(/^due\s+/i, "").trim();
       const now = new Date();
-      const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+      const { hour, min, sec } = extractTime(str);
 
-      if (/^today/i.test(str)) return todayEnd;
+      if (/^today/i.test(str)) {
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate(), hour, min, sec);
+      }
       if (/^tomorrow/i.test(str)) {
-        const d = new Date(todayEnd);
-        d.setDate(d.getDate() + 1);
-        return d;
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, hour, min, sec);
       }
       if (/^yesterday/i.test(str)) {
-        const d = new Date(todayEnd);
-        d.setDate(d.getDate() - 1);
-        return d;
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, hour, min, sec);
       }
 
-      // AP Classroom: "12/22/26 08:00AM"
-      const apMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:\s+(\d{1,2}):(\d{2})\s*(AM|PM))?/i);
+      // 1. AP Classroom / numeric with year: "12/22/26 08:00AM"
+      const apMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
       if (apMatch) {
-        let [, m, d, y, hh, mm, ampm] = apMatch;
-        let year = parseInt(y, 10);
+        let year = parseInt(apMatch[3], 10);
         if (year < 100) year += 2000;
-        let hour = hh ? parseInt(hh, 10) : 23;
-        let min = mm ? parseInt(mm, 10) : 59;
-        if (ampm) {
-          if (/pm/i.test(ampm) && hour !== 12) hour += 12;
-          if (/am/i.test(ampm) && hour === 12) hour = 0;
-        }
-        return new Date(year, parseInt(m, 10) - 1, parseInt(d, 10), hour, min);
+        return new Date(year, parseInt(apMatch[1], 10) - 1, parseInt(apMatch[2], 10), hour, min, sec);
       }
 
-      // Jupiter: "12/15" or "1/6"
+      // 2. Jupiter / numeric without year: "12/15" or "1/6"
       const jupMatch = str.match(/^(\d{1,2})\/(\d{1,2})$/);
       if (jupMatch) {
         const m = parseInt(jupMatch[1], 10);
         const d = parseInt(jupMatch[2], 10);
         let year = now.getFullYear();
-        // Handle school year wrap-around (Dec -> Jan or Jan -> Dec)
         if (m <= 6 && now.getMonth() >= 8) year += 1;
         if (m >= 8 && now.getMonth() <= 5) year -= 1;
-        return new Date(year, m - 1, d, 23, 59, 59);
+        return new Date(year, m - 1, d, hour, min, sec);
       }
 
-      // Google Classroom: "Dec 22", "Dec 22, 11:59 PM", "Jan 5, 2027"
-      const monthMatch = str.match(/([A-Za-z]{3,9})\s+(\d{1,2})(?:,?\s*(\d{4}))?/);
+      // 3. Month + Day (+ optional Year) — MUST run before weekday-only check
+      // Handles "Sunday, Jan 17, 2027", "Thursday, Dec 17", "Dec 22, 11:59 PM"
+      const monthMatch = str.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:,?\s*(\d{4}))?/i);
       if (monthMatch) {
-        const year = monthMatch[3] ? parseInt(monthMatch[3], 10) : now.getFullYear();
-        const parsed = new Date(`${monthMatch[1]} ${monthMatch[2]}, ${year} 23:59:59`);
-        if (!isNaN(parsed)) {
-          if (!monthMatch[3]) {
-            if (parsed.getMonth() <= 5 && now.getMonth() >= 8) parsed.setFullYear(year + 1);
-            if (parsed.getMonth() >= 8 && now.getMonth() <= 5) parsed.setFullYear(year - 1);
-          }
-          return parsed;
+        const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+        const mIdx = months.indexOf(monthMatch[1].toLowerCase().slice(0, 3));
+        const day = parseInt(monthMatch[2], 10);
+        let year = monthMatch[3] ? parseInt(monthMatch[3], 10) : now.getFullYear();
+
+        if (!monthMatch[3]) {
+          if (mIdx <= 5 && now.getMonth() >= 8) year += 1;
+          if (mIdx >= 8 && now.getMonth() <= 5) year -= 1;
         }
+        return new Date(year, mIdx, day, hour, min, sec);
       }
 
-      // Fallback native parse
+      // 4. Standalone weekday only (e.g. "Tuesday, 8:30 AM")
+      const days = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+      const dayMatch = str.match(/^(sunday|monday|tuesday|wednesday|thursday|friday|saturday)\b/i);
+      if (dayMatch) {
+        const targetDay = days.indexOf(dayMatch[1].toLowerCase());
+        let diff = targetDay - now.getDay();
+        if (isMissing) {
+          if (diff > 0) diff -= 7;
+        } else {
+          if (diff < 0) diff += 7;
+        }
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff, hour, min, sec);
+      }
+
       const fallback = new Date(str);
       return isNaN(fallback) ? null : fallback;
     }
@@ -547,12 +813,6 @@
       const hrs = Math.floor(mins / 60);
       if (hrs < 24) return `Synced ${hrs}h ago`;
       return `Synced ${new Date(ts).toLocaleDateString()}`;
-    }
-
-    function getSourceKey(source) {
-      if (/ap/i.test(source)) return "ap";
-      if (/jupiter/i.test(source)) return "jupiter";
-      return "classroom";
     }
 
     async function fetchData() {
@@ -570,18 +830,23 @@
 
         let latestTs = 0;
         const merged = [];
+        const seenIds = new Set();
 
-        ["classroom", "jupiter", "apclassroom"].forEach((key) => {
+        ["classroom", "classroom_missing", "jupiter", "apclassroom"].forEach((key) => {
           const block = assignData[key];
           if (!block) return;
           if (block.updatedAt && block.updatedAt > latestTs) latestTs = block.updatedAt;
           if (Array.isArray(block.items)) {
             block.items.forEach((item) => {
-              const dueObj = parseDueDate(item.dueDate);
+              const id = makeItemId(item);
+              if (seenIds.has(id)) return;
+              seenIds.add(id);
+              const isMissing = key === "classroom_missing" || !!item.isMissing;
               merged.push({
                 ...item,
-                id: makeItemId(item),
-                dueObj
+                id,
+                isMissing,
+                dueObj: parseDueDate(item.dueDate, isMissing)
               });
             });
           }
@@ -589,35 +854,69 @@
 
         allItems = merged;
         document.getElementById("syncTime").textContent = formatRelativeSync(latestTs);
-        populateClassDropdown();
+        renderSidebarClasses();
         render();
       } catch (err) {
         console.error(err);
-        document.getElementById("listContainer").innerHTML = `
-          <div class="empty-state">
-            <h3>Couldn't load assignments</h3>
-            <p>Check your connection and tap refresh.</p>
-          </div>`;
+        document.getElementById("sectionsContainer").innerHTML =
+          `<div class="empty-msg">Couldn't load assignments. Tap refresh to try again.</div>`;
       } finally {
         btn.classList.remove("spinning");
       }
     }
 
-    function populateClassDropdown() {
-      const select = document.getElementById("classFilter");
-      const courses = [...new Set(allItems.map((i) => i.course).filter(Boolean))].sort();
-      const prev = select.value;
+    function renderSidebarClasses() {
+      const classMap = new Map();
+      allItems.forEach((item) => {
+        if (item.course && !classMap.has(item.course)) {
+          classMap.set(item.course, item.source);
+        }
+      });
 
-      select.innerHTML = `<option value="all">All classes</option>` +
-        courses.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      const courses = [...classMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+      const listEl = document.getElementById("classList");
 
-      if (courses.includes(prev)) select.value = prev;
-      else currentClass = "all";
+      listEl.innerHTML = courses.map(([course, source]) => {
+        const letter = course.trim()[0]?.toUpperCase() || "C";
+        const color = getColorForName(course);
+        const active = currentClass === course ? "active" : "";
+        return `
+          <button class="nav-item ${active}" data-course="${escapeHtml(course)}">
+            <span class="class-avatar" style="background:${color}">${escapeHtml(letter)}</span>
+            <span class="nav-text">
+              ${escapeHtml(course)}
+              <span class="nav-sub">${escapeHtml(source)}</span>
+            </span>
+          </button>`;
+      }).join("");
+
+      listEl.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentClass = btn.dataset.course;
+          updateSidebarSelection();
+          closeMobileSidebar();
+          render();
+        });
+      });
+    }
+
+    function updateSidebarSelection() {
+      document.getElementById("navTodo").classList.toggle("active", currentClass === "all");
+      document.querySelectorAll("#classList .nav-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.course === currentClass);
+      });
+
+      const chip = document.getElementById("classChip");
+      if (currentClass !== "all") {
+        document.getElementById("classChipText").textContent = currentClass;
+        chip.classList.add("visible");
+      } else {
+        chip.classList.remove("visible");
+      }
     }
 
     async function toggleDone(id) {
-      const isDone = !!completedMap[id];
-      if (isDone) {
+      if (completedMap[id]) {
         delete completedMap[id];
         render();
         await fetch(`${FIREBASE_URL}/completed/${id}.json`, { method: "DELETE" });
@@ -635,8 +934,8 @@
     function render() {
       const now = new Date();
       const filtered = allItems.filter((item) => {
+        if (currentPlatform !== "all" && item.source !== currentPlatform) return false;
         if (currentClass !== "all" && item.course !== currentClass) return false;
-        if (currentSource !== "all" && item.source !== currentSource) return false;
         return true;
       });
 
@@ -647,73 +946,71 @@
       filtered.forEach((item) => {
         if (completedMap[item.id]) {
           done.push(item);
-        } else if (item.dueObj && item.dueObj < now) {
+        } else if (item.isMissing || (item.dueObj && item.dueObj < now)) {
           missing.push(item);
         } else {
           assigned.push(item);
         }
       });
 
-      // Sort by due date
-      const byDateAsc = (a, b) => (a.dueObj?.getTime() || Infinity) - (b.dueObj?.getTime() || Infinity);
-      const byDateDesc = (a, b) => (b.dueObj?.getTime() || 0) - (a.dueObj?.getTime() || 0);
+      const asc = (a, b) => (a.dueObj?.getTime() || Infinity) - (b.dueObj?.getTime() || Infinity);
+      const desc = (a, b) => (b.dueObj?.getTime() || 0) - (a.dueObj?.getTime() || 0);
 
-      assigned.sort(byDateAsc);
-      missing.sort(byDateDesc);
-      done.sort(byDateDesc);
+      assigned.sort(asc);
+      missing.sort(desc);
+      done.sort(desc);
 
-      // Update tab counters
-      document.getElementById("count-assigned").textContent = assigned.length;
-      const missBadge = document.getElementById("count-missing");
+      document.getElementById("badge-assigned").textContent = assigned.length;
+      const missBadge = document.getElementById("badge-missing");
       missBadge.textContent = missing.length;
-      missBadge.classList.toggle("has-missing", missing.length > 0);
-      document.getElementById("count-done").textContent = done.length;
+      missBadge.classList.toggle("missing-alert", missing.length > 0);
+      document.getElementById("badge-done").textContent = done.length;
 
-      const container = document.getElementById("listContainer");
+      // Sunday–Saturday calendar week boundaries (matches Google Classroom)
+      const startOfThisWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay(), 0, 0, 0, 0);
+      const endOfThisWeek = new Date(startOfThisWeek.getTime() + 7 * 86400000 - 1);
+      const endOfNextWeek = new Date(startOfThisWeek.getTime() + 14 * 86400000 - 1);
+      const startOfLastWeek = new Date(startOfThisWeek.getTime() - 7 * 86400000);
+
+      const container = document.getElementById("sectionsContainer");
 
       if (currentTab === "assigned") {
-        if (assigned.length === 0) {
-          container.innerHTML = `<div class="empty-state"><h3>All caught up!</h3><p>No upcoming assignments right now.</p></div>`;
-          return;
-        }
-
-        const in7Days = new Date(now.getTime() + 7 * 86400000);
-        const in14Days = new Date(now.getTime() + 14 * 86400000);
-
         const sections = [
-          { title: "This week", items: assigned.filter((i) => i.dueObj && i.dueObj <= in7Days) },
-          { title: "Next week", items: assigned.filter((i) => i.dueObj && i.dueObj > in7Days && i.dueObj <= in14Days) },
-          { title: "Later", items: assigned.filter((i) => i.dueObj && i.dueObj > in14Days) },
-          { title: "No due date", items: assigned.filter((i) => !i.dueObj) }
+          { title: "No due date", items: assigned.filter((i) => !i.dueObj), defaultOpen: false },
+          { title: "This week", items: assigned.filter((i) => i.dueObj && i.dueObj <= endOfThisWeek), defaultOpen: true },
+          { title: "Next week", items: assigned.filter((i) => i.dueObj && i.dueObj > endOfThisWeek && i.dueObj <= endOfNextWeek), defaultOpen: true },
+          { title: "Later", items: assigned.filter((i) => i.dueObj && i.dueObj > endOfNextWeek), defaultOpen: true }
         ];
 
-        container.innerHTML = sections.filter((s) => s.items.length > 0).map((s) => buildSection(s.title, s.items, false)).join("");
+        container.innerHTML = sections.map((s) => buildSection(s.title, s.items, {
+          defaultOpen: s.defaultOpen && s.items.length > 0
+        })).join("");
+
       } else if (currentTab === "missing") {
-        if (missing.length === 0) {
-          container.innerHTML = `<div class="empty-state"><h3>Nothing missing</h3><p>You're on top of everything.</p></div>`;
-          return;
-        }
-
-        const ago7Days = new Date(now.getTime() - 7 * 86400000);
         const sections = [
-          { title: "This week", items: missing.filter((i) => i.dueObj && i.dueObj >= ago7Days) },
-          { title: "Earlier", items: missing.filter((i) => !i.dueObj || i.dueObj < ago7Days) }
+          { title: "This week", items: missing.filter((i) => i.dueObj && i.dueObj >= startOfThisWeek), defaultOpen: true },
+          { title: "Last week", items: missing.filter((i) => i.dueObj && i.dueObj >= startOfLastWeek && i.dueObj < startOfThisWeek), defaultOpen: true },
+          { title: "Earlier", items: missing.filter((i) => !i.dueObj || i.dueObj < startOfLastWeek), defaultOpen: true }
         ];
 
-        container.innerHTML = sections.filter((s) => s.items.length > 0).map((s) => buildSection(s.title, s.items, true)).join("");
+        container.innerHTML = sections.map((s) => buildSection(s.title, s.items, {
+          isMissing: true,
+          defaultOpen: s.defaultOpen && s.items.length > 0
+        })).join("");
+
       } else {
         if (done.length === 0) {
-          container.innerHTML = `<div class="empty-state"><h3>No completed items yet</h3><p>Tap the circle next to an assignment to check it off.</p></div>`;
+          container.innerHTML = `<div class="empty-msg">No completed assignments yet. Click the check circle next to any item to mark it done.</div>`;
           return;
         }
-        container.innerHTML = buildSection("Completed", done, false, true);
+        container.innerHTML = buildSection("Completed", done, { isDone: true, defaultOpen: true });
       }
 
-      // Attach listeners
       container.querySelectorAll(".section-header").forEach((hdr) => {
         hdr.addEventListener("click", () => hdr.parentElement.classList.toggle("collapsed"));
       });
-      container.querySelectorAll(".check-btn").forEach((btn) => {
+
+      container.querySelectorAll(".done-btn").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           toggleDone(btn.dataset.id);
@@ -721,36 +1018,35 @@
       });
     }
 
-    function buildSection(title, items, isDanger = false, isDone = false) {
-      const now = new Date();
-      const todayStr = now.toDateString();
+    function buildSection(title, items, { isMissing = false, isDone = false, defaultOpen = true } = {}) {
+      const collapsedClass = defaultOpen ? "" : "collapsed";
+      const countClass = items.length === 0 ? "zero" : isMissing ? "danger" : "";
 
       const rowsHtml = items.map((item) => {
         const srcKey = getSourceKey(item.source);
-        const isToday = item.dueObj && item.dueObj.toDateString() === todayStr;
-        const dueClass = isDone ? "" : isDanger ? "overdue" : isToday ? "today" : "";
+        const dueClass = isMissing ? "missing" : (!item.dueObj ? "none" : "");
+        const shortSource = srcKey === "gc" ? "GC" : srcKey === "ap" ? "AP" : "Jupiter";
 
         return `
-          <div class="item ${isDone ? "done-item" : ""}">
+          <div class="item-row ${isDone ? "is-done" : ""}">
             <div class="item-icon ${srcKey}">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <polyline points="14 2 14 8 20 8"/>
-                <line x1="16" y1="13" x2="8" y2="13"/>
-                <line x1="16" y1="17" x2="8" y2="17"/>
+                <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                <line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/>
               </svg>
             </div>
-            <a class="item-body" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
+            <a class="item-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
               <div class="item-title">${escapeHtml(item.title)}</div>
-              <div class="item-sub">
+              <div class="item-meta">
                 <span>${escapeHtml(item.course)}</span>
-                <span class="source-tag ${srcKey}">${escapeHtml(item.source)}</span>
+                <span class="src-pill ${srcKey}">${shortSource}</span>
               </div>
             </a>
             <div class="item-right">
-              <div class="due-text ${dueClass}">${escapeHtml(item.dueDate)}</div>
-              <button class="check-btn ${isDone ? "checked" : ""}" data-id="${escapeHtml(item.id)}" title="${isDone ? "Mark as not done" : "Mark as done"}">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <span class="due-text ${dueClass}">${escapeHtml(item.dueDate)}</span>
+              <button class="done-btn ${isDone ? "checked" : ""}" data-id="${escapeHtml(item.id)}" title="${isDone ? "Undo" : "Mark done"}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12"/>
                 </svg>
               </button>
@@ -759,42 +1055,69 @@
       }).join("");
 
       return `
-        <section class="section">
+        <div class="section ${collapsedClass}">
           <div class="section-header">
             <span class="section-title">${escapeHtml(title)}</span>
-            <div class="section-meta ${isDanger ? "danger" : ""}">
-              <span>${items.length}</span>
+            <div class="section-right">
+              <span class="section-count ${countClass}">${items.length}</span>
               <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"/>
+                <polyline points="18 15 12 9 6 15"/>
               </svg>
             </div>
           </div>
-          <div class="section-list">${rowsHtml}</div>
-        </section>`;
+          <div class="section-items">${rowsHtml}</div>
+        </div>`;
     }
 
-    // Event bindings
-    document.querySelectorAll(".tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        currentTab = tab.dataset.tab;
-        render();
-      });
+    const sidebar = document.getElementById("sidebar");
+    const backdrop = document.getElementById("backdrop");
+
+    function closeMobileSidebar() {
+      sidebar.classList.remove("mobile-open");
+      backdrop.classList.remove("show");
+    }
+
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      if (window.innerWidth <= 820) {
+        sidebar.classList.toggle("mobile-open");
+        backdrop.classList.toggle("show");
+      } else {
+        sidebar.classList.toggle("desktop-collapsed");
+      }
     });
 
-    document.getElementById("classFilter").addEventListener("change", (e) => {
-      currentClass = e.target.value;
+    backdrop.addEventListener("click", closeMobileSidebar);
+
+    document.getElementById("navTodo").addEventListener("click", () => {
+      currentClass = "all";
+      updateSidebarSelection();
+      closeMobileSidebar();
       render();
     });
 
-    document.querySelectorAll(".pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        currentSource = pill.dataset.source;
+    document.getElementById("clearClassBtn").addEventListener("click", () => {
+      currentClass = "all";
+      updateSidebarSelection();
+      render();
+    });
+
+    document.getElementById("enrolledToggle").addEventListener("click", () => {
+      const list = document.getElementById("classList");
+      list.style.display = list.style.display === "none" ? "block" : "none";
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
         render();
       });
+    });
+
+    document.getElementById("platformFilter").addEventListener("change", (e) => {
+      currentPlatform = e.target.value;
+      render();
     });
 
     document.getElementById("refreshBtn").addEventListener("click", fetchData);
